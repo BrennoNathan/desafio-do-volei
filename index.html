@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Desafio do Vôlei</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+<main class="app-shell">
+<header class="topbar">
+<div class="brand-lockup">
+<span class="brand-ball">🏐</span>
+<div>
+<p class="eyebrow">TREINO DE EQUIPE · VÔE ALTO</p>
+<h1>Desafio do Vôlei</h1>
+</div>
+</div>
+<div class="live-badge"><span></span> RALLY EM JOGO</div>
+</header>
+
+<section class="anime-banner">
+<div class="banner-copy"><p class="eyebrow">EPISÓDIO 01 · O PRIMEIRO RALLY</p><h2>Voe alto. <em>Supere seu limite.</em></h2><p>O próximo ponto começa com a sua formação.</p></div>
+<div class="banner-mark" aria-hidden="true">翔</div>
+</section>
+
+<section class="scoreboard" aria-label="Placar da partida">
+<div class="score-team"><span class="team-dot team-dot-a"></span><span>TIME CORVO</span></div>
+<strong id="placar">0</strong>
+<span class="score-divider">:</span>
+<strong id="placarB" class="score-opponent">0</strong>
+<div class="score-team score-team-b"><span>ADVERSÁRIO</span><span class="team-dot team-dot-b"></span></div>
+</section>
+
+<section class="game-layout">
+<div class="quadra-container showdown-court">
+<div class="court-heading"><div><p class="eyebrow">VISÃO TÁTICA · FRENTE A FRENTE</p><h2>Quadra de batalha</h2></div><span class="court-number">12 JOGADORES</span></div>
+<div class="quadra-duelo">
+<div class="team-half opponent-half">
+<div class="team-label"><span class="team-dot team-dot-b"></span> ADVERSÁRIO</div>
+<div class="quadra">
+<div class="posicao pos-5"><span class="label-pos">Defesa esquerda</span><input type="text" value="Adversário 5"></div>
+<div class="posicao pos-6"><span class="label-pos">Defesa central</span><input type="text" value="Adversário 6"></div>
+<div class="posicao pos-1"><span class="label-pos">Sacador</span><input type="text" value="Adversário 1"></div>
+<div class="posicao pos-4"><span class="label-pos">Ponta esquerda</span><input type="text" value="Adversário 4"></div>
+<div class="posicao pos-3"><span class="label-pos">Central</span><input type="text" value="Adversário 3"></div>
+<div class="posicao pos-2"><span class="label-pos">Ponta direita</span><input type="text" value="Adversário 2"></div>
+</div>
+</div>
+<div class="linha-rede"><span>REDE</span><small>CONFRONTO</small></div>
+<div class="team-half home-half">
+<div class="team-label"><span class="team-dot team-dot-a"></span> TIME CORVO</div>
+<div class="quadra">
+<div class="posicao pos-4">
+<span class="label-pos">Posição 4 (Ataque Esq.)</span>
+<input type="text" id="pos4" value="Jogador 4">
+</div>
+<div class="posicao pos-3">
+<span class="label-pos">Posição 3 (Levantador / Meio)</span>
+<input type="text" id="pos3" value="Jogador 3">
+</div>
+<div class="posicao pos-2">
+<span class="label-pos">Posição 2 (Ataque Dir.)</span>
+<input type="text" id="pos2" value="Jogador 2">
+</div>
+
+<div class="posicao pos-5">
+<span class="label-pos">Posição 5 (Defesa Esq.)</span>
+<input type="text" id="pos5" value="Jogador 5">
+</div>
+<div class="posicao pos-6">
+<span class="label-pos">Posição 6 (Defesa Meio)</span>
+<input type="text" id="pos6" value="Jogador 6">
+</div>
+<div class="posicao pos-1">
+<span class="label-pos">Posição 1 (Saque)</span>
+<input type="text" id="pos1" value="Jogador 1">
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<aside class="side-panel">
+<div class="panel-heading"><div><p class="eyebrow">CENTRAL DE COMANDO</p><h2>Escolha a jogada</h2></div><span class="pulse-icon">●</span></div>
+<div class="controles">
+<div class="action-team action-team-home"><h3><span class="team-dot team-dot-a"></span> TIME CORVO</h3>
+<button onclick="bloquear('A')" class="action"><span class="action-icon">▥</span><span><b>Bloqueio</b><small>Fechar a rede</small></span></button>
+<button onclick="atacar('A')" class="action action-attack"><span class="action-icon">⚡</span><span><b>Ataque</b><small>Buscar o ponto</small></span></button>
+<button onclick="tocar('A')" class="action"><span class="action-icon">◈</span><span><b>Toque</b><small>Manter a bola viva</small></span></button>
+<button onclick="levantar('A')" class="action action-set"><span class="action-icon">✦</span><span><b>Levantamento</b><small>Preparar a cortada</small></span></button>
+<button onclick="sacar('A')" class="action action-serve"><span class="action-icon">↗</span><span><b>Saque</b><small>Começar o rally</small></span></button>
+<button onclick="manchete('A')" class="action"><span class="action-icon">╱</span><span><b>Manchete</b><small>Receber o saque</small></span></button>
+</div>
+<div class="action-team action-team-away"><h3><span class="team-dot team-dot-b"></span> TIME B</h3>
+<button onclick="bloquear('B')" class="action"><span class="action-icon">▥</span><span><b>Bloqueio</b><small>Fechar a rede</small></span></button>
+<button onclick="atacar('B')" class="action action-attack"><span class="action-icon">⚡</span><span><b>Ataque</b><small>Buscar o ponto</small></span></button>
+<button onclick="tocar('B')" class="action"><span class="action-icon">◈</span><span><b>Toque</b><small>Manter a bola viva</small></span></button>
+<button onclick="levantar('B')" class="action action-set"><span class="action-icon">✦</span><span><b>Levantamento</b><small>Preparar a cortada</small></span></button>
+<button onclick="sacar('B')" class="action action-serve"><span class="action-icon">↗</span><span><b>Saque</b><small>Começar o rally</small></span></button>
+<button onclick="manchete('B')" class="action"><span class="action-icon">╱</span><span><b>Manchete</b><small>Receber o saque</small></span></button>
+</div>
+</div>
+<div class="result-wrap"><span class="result-label">ÚLTIMO LANCE</span><p id="resultado">Aguardando jogada...</p></div>
+</aside>
+</section>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
